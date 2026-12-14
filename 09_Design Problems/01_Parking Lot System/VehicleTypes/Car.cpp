@@ -1,10 +1,29 @@
-#include <iostream>
+#pragma once
+
 #include "../Interfaces/Vehicle.cpp"
-using namespace std;
 
 class Car : public IVehicle {
-    public:
-        string getTicket() override {
-            return "Car Ticket"; 
-        }
+private:
+    std::string licensePlate;
+    bool handicappedPermit;
+
+public:
+    explicit Car(
+        const std::string& plate,
+        bool hasPermit = false
+    )
+        : licensePlate(plate), handicappedPermit(hasPermit) {
+    }
+
+    const std::string& getLicensePlate() const override {
+        return licensePlate;
+    }
+
+    VehicleType getType() const override {
+        return VehicleType::Car;
+    }
+
+    bool hasHandicappedPermit() const override {
+        return handicappedPermit;
+    }
 };

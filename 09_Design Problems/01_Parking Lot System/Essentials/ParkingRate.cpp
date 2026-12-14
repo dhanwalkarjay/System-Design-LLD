@@ -1,13 +1,22 @@
 #include <iostream>
-using namespace std;
+#include "PricingStrategies.h"
 
 class ParkingRate {
-    double hourlyRate;
-    double dailyRate;
-    double lostTicketRate;
+private:
+    StaticPricing staticPricing;
+    SurgePricing surgePricing;
+    AIPricing aiPricing;
+    PricingEngine engine;
 
-    public:
-        double calculateRate() {
-            return 0.0; 
-        }
+public:
+    ParkingRate()
+        : engine(aiPricing, surgePricing, staticPricing) {
+    }
+
+    double calculateRate(
+        const PricingContext& context,
+        PricingMode mode
+    ) const {
+        return engine.calculateHourlyRate(context, mode);
+    }
 };

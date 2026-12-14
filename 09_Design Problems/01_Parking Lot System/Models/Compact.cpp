@@ -1,11 +1,10 @@
-#include <iostream>
+#pragma once
+
 #include "../Interfaces/ParkingSpot.cpp"
 
-using namespace std;
-
 class Compact : public IParkingSpot {
-    public:
-        bool getIsFree() override {
-            return true; 
-        }
+public:
+    explicit Compact(int id)
+        : IParkingSpot(id, ParkingSpotType::Compact) {
+    }
 };

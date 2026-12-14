@@ -1,11 +1,10 @@
-#include <iostream>
+#pragma once
+
 #include "../Interfaces/ParkingSpot.cpp"
 
-using namespace std;
-
 class MotorCycle : public IParkingSpot {
-    public:
-        bool getIsFree() override {
-            return true; 
-        }
+public:
+    explicit MotorCycle(int id)
+        : IParkingSpot(id, ParkingSpotType::Motorcycle) {
+    }
 };

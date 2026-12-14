@@ -1,14 +1,12 @@
-#include <iostream>
-#include "../Constants/PaymentStatus.cpp"
+#pragma once
 
-using namespace std;
+class IPayment {
+public:
+    virtual ~IPayment() = default;
 
-class IPayment{
-    double amount;
-    PaymentStatus status;
-    time_t timestamp;
-    string id;
-
-    public:
-        virtual bool initiatePayment() = 0;
+    virtual bool initiatePayment(
+        double amountDue,
+        double cashTendered,
+        double& changeDue
+    ) = 0;
 };

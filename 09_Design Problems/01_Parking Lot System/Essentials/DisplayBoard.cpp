@@ -1,30 +1,34 @@
-#include <iostream>
-#include <map>
-#include <list>
-#include "../Interfaces/ParkingSpot.cpp"
+#pragma once
 
-using namespace std;
+#include "ParkingInventory.h"
+
+#include <ostream>
 
 class DisplayBoard {
-    int id;
-    map<string, list<IParkingSpot>> parkingSpots;
-    public:
-        void updateDisplay() {
-            cout << "Display Board Updated" << endl;
-        }
+public:
+    void showFree(
+        const ParkingInventory& inventory,
+        std::ostream& output
+    ) const {
+        output << "Compact: "
+               << inventory.freeCount(ParkingSpotType::Compact) << '/'
+               << inventory.capacity(ParkingSpotType::Compact)
+               << " available\n";
+        output << "Handicapped: "
+               << inventory.freeCount(ParkingSpotType::Handicapped) << '/'
+               << inventory.capacity(ParkingSpotType::Handicapped)
+               << " available\n";
+        output << "Large: "
+               << inventory.freeCount(ParkingSpotType::Large) << '/'
+               << inventory.capacity(ParkingSpotType::Large)
+               << " available\n";
+        output << "Motorcycle: "
+               << inventory.freeCount(ParkingSpotType::Motorcycle) << '/'
+               << inventory.capacity(ParkingSpotType::Motorcycle)
+               << " available\n";
+    }
 
-        DisplayBoard(int id) {
-            this->id = id;
-            parkingSpots["Compact"] = list<IParkingSpot>();
-        }
-
-        void showFree(){};
-
-        void sendParkingFullNotification() {
-            cout << "Parking Lot Full" << endl;
-        }
-
-        void addParkingSpot(string type, list<IParkingSpot> spots) {
-            cout << "Parking Spot Added to Display Board" << endl;
-        }
+    void sendParkingFullNotification(std::ostream& output) const {
+        output << "Parking lot is full.\n";
+    }
 };
